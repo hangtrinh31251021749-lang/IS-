@@ -1,0 +1,146 @@
+{
+  "phantom_axial_v1.png": {
+    "sha256": "abdfb46b0ce1b95102ea8388399050af08f9d67a79e4cc59789c2071dba94bc3",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "axial",
+    "source": "Deterministic geometric phantom; no scan or model input",
+    "generator": "tools/enrich_synthetic.py-v1"
+  },
+  "phantom_coronal_v1.png": {
+    "sha256": "97ae5779a06abdca9b219b86e5c5d229ece3d0f7090c31d09d603be2061d1706",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "coronal",
+    "source": "Deterministic geometric phantom; no scan or model input",
+    "generator": "tools/enrich_synthetic.py-v1"
+  },
+  "phantom_sagittal_v1.png": {
+    "sha256": "474c4d05b48d9e2fdcb0604ae2283a14b59e457b1d11eb9af12cf76880318e10",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "sagittal",
+    "source": "Deterministic geometric phantom; no scan or model input",
+    "generator": "tools/enrich_synthetic.py-v1"
+  },
+  "phantom_axial_s0.png": {
+    "sha256": "bf4ffa74439c3590a06df0073ed8ffb686cb5da32f4723e7f4a847b63fea70c2",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "axial",
+    "slice_index": 0,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_axial_s1.png": {
+    "sha256": "7ef1d79624fe6b0b5f1eeea5b92a11c8f610045990d9d5beeb4073e91cb8b35e",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "axial",
+    "slice_index": 1,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_axial_s2.png": {
+    "sha256": "850b0f944af0b9fdf9e40172d1549e7f56b9608db73e474cea726cf26ce27ede",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "axial",
+    "slice_index": 2,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_axial_s3.png": {
+    "sha256": "6ad85136d54b4ba9e760d8abf6548b7a42650e38d7c00eb8d9333ec5814f79a3",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "axial",
+    "slice_index": 3,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_axial_s4.png": {
+    "sha256": "547f55390e5fb613c3f8ec101494e6f297e84cbd6b9a9cbb996e717fc0bf6c3c",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "axial",
+    "slice_index": 4,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_coronal_s0.png": {
+    "sha256": "c85f71038416b921b96f04c7129e7a56d58efdeeb55373de9f6eeb8135901e72",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "coronal",
+    "slice_index": 0,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_coronal_s1.png": {
+    "sha256": "fde975d6f0f3357e55e558b773bb1e0a293fea60503d84e50bc3932a7aeb29c8",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "coronal",
+    "slice_index": 1,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_coronal_s2.png": {
+    "sha256": "c79bb8270ec0061437361716d4983c390e1233a014a6d919ee578a5872e240ab",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "coronal",
+    "slice_index": 2,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_coronal_s3.png": {
+    "sha256": "f8554d1f711a7522cc3893eefb92e62e54e80f6979399faae1119b7e781bf1d5",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "coronal",
+    "slice_index": 3,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_coronal_s4.png": {
+    "sha256": "dd0f68a6573a8797356b6647a42f011a39ff2bcf9d54d66574afe289cebdad77",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "coronal",
+    "slice_index": 4,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_sagittal_s0.png": {
+    "sha256": "da1956274780b97dbd5ead7294a976350a7782765b36d4c15584fddd5f1f7870",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "sagittal",
+    "slice_index": 0,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_sagittal_s1.png": {
+    "sha256": "fb6866db4ffd7014893e9f20cc50bfd3656ae9cba01a154e167f8f1e69659186",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "sagittal",
+    "slice_index": 1,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_sagittal_s2.png": {
+    "sha256": "570020964bf7cb842c4d532338f711d61c23ef962a7712c97ae944e80abab35b",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "sagittal",
+    "slice_index": 2,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_sagittal_s3.png": {
+    "sha256": "cd21368887e5b2c1180fb87ff56cef7e0694475e7a6270c9099cb9c43cf45d67",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "sagittal",
+    "slice_index": 3,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  },
+  "phantom_sagittal_s4.png": {
+    "sha256": "41e0d56f7b0d59da402d5830cb443fbace727fe6dba6124b77b77c2eda095fe7",
+    "width_px": 256,
+    "height_px": 256,
+    "plane": "sagittal",
+    "slice_index": 4,
+    "source": "Procedural schematic frame; no acquired scan, segmentation or model"
+  }
+}

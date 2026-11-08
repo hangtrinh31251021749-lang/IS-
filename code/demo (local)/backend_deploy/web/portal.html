@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>MCI Clinical Platform | API-connected Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/connected-assets/portal.css">
+  <script src="/connected-assets/portal.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <a href="/portal" class="sidebar-brand" aria-label="MCI Portal home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong>MCI Platform</strong><small>Clinical research platform</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav" aria-label="Workspace navigation"></nav>
+    <div class="sidebar-bottom">
+      <div id="account"></div>
+      <p class="synthetic-foot">SYNTHETIC RESEARCH DATA ONLY<br>Clinical decisions and real patient data are not supported.</p>
+      <a href="/demo" class="demo-link">View original design prototype (offline demo)</a>
+    </div>
+  </aside>
+  <header class="topbar">
+    <div class="top-left"><span class="workspace-label">WORKSPACE</span><span class="crumb-sep">/</span><span id="context-label">Backend connected portal</span></div>
+    <div class="top-actions"><span class="tag">SYNTHETIC · API CONNECTED</span><span id="health" class="health">Checking API…</span><span id="top-role" class="top-role"></span></div>
+  </header>
+  <main class="main" id="main" tabindex="-1"><div class="card">Connecting to FastAPI…</div></main>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</div>
+</body>
+</html>
