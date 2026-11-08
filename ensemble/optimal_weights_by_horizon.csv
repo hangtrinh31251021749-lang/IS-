@@ -1,0 +1,6 @@
+Horizon_Year,Exact_Horizon_Days,Locked_Primary_CatBoost_Weight,Locked_Primary_XGBoost_Weight,Alternative_1SE_Turnbull_Weight_CB,Alternative_Diagnostic_Weight_CB,Turnbull_50Splits_Mean_w_CB,Turnbull_50Splits_SD_w_CB
+1,365.25,0.1029,0.8971,0.3192,1.0,0.0975,0.0511
+2,730.5,0.4111,0.5889,0.32,0.812,0.4185,0.0443
+3,1095.75,0.4472,0.5528,0.3203,0.5197,0.4491,0.0475
+4,1461.0,0.3407,0.6593,0.3198,0.282,0.3409,0.0568
+5,1826.25,0.2231,0.7769,0.3192,0.1405,0.2228,0.0676
