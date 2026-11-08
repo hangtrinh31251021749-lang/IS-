@@ -1,0 +1,143 @@
+{
+  "model_type": "Cascaded Two-Stage Dynamic MRI Pipeline",
+  "features": [
+    "CDRSUM",
+    "COG_ZSCORE",
+    "ANIMALS",
+    "NACCNE4S",
+    "TRAILB",
+    "RACE_White",
+    "NACCAGE",
+    "NACCBMI",
+    "NACCHISP",
+    "NACCMCIM",
+    "years_since_MCI",
+    "RMIDTEMP",
+    "LPARHIPM",
+    "RPARHIPM",
+    "LPOSCIN",
+    "RINSULAM"
+  ],
+  "features_count": 16,
+  "stage1": {
+    "model_name": "Dynamic MRI Model 2: Clinical + Volumetric MRI",
+    "objective": "survival:aft",
+    "distribution": "normal",
+    "scale": 0.8,
+    "features_count": 16,
+    "features": [
+      "CDRSUM",
+      "COG_ZSCORE",
+      "ANIMALS",
+      "NACCNE4S",
+      "TRAILB",
+      "RACE_White",
+      "NACCAGE",
+      "NACCBMI",
+      "NACCHISP",
+      "NACCMCIM",
+      "years_since_MCI",
+      "RMIDTEMP",
+      "LPARHIPM",
+      "RPARHIPM",
+      "LPOSCIN",
+      "RINSULAM"
+    ],
+    "clinical_features": [
+      "CDRSUM",
+      "COG_ZSCORE",
+      "ANIMALS",
+      "NACCNE4S",
+      "TRAILB",
+      "RACE_White",
+      "NACCAGE",
+      "NACCBMI",
+      "NACCHISP",
+      "NACCMCIM",
+      "years_since_MCI"
+    ],
+    "mri_features": [
+      "RMIDTEMP",
+      "LPARHIPM",
+      "RPARHIPM",
+      "LPOSCIN",
+      "RINSULAM"
+    ],
+    "screening_gate_risk_threshold": 0.5,
+    "consensus_rounds": 166,
+    "metrics_dev_refit": {
+      "ae_ibs": 0.11290383748459848,
+      "ipcw_ibs": 0.13102365817679035,
+      "subject_weighted_ibs": 0.11802892137749237,
+      "first_landmark_ibs": 0.11587488562372286,
+      "bs_1y": 0.049020354949789555,
+      "bs_3y": 0.11744580083929347,
+      "bs_5y": 0.13754777832078746,
+      "c_index": 0.8706185567010309,
+      "auc_3y": 0.9220085470085471,
+      "obs_event_rate_3y": 0.41935483870967744,
+      "pred_risk_3y": 0.4603814194383144,
+      "calib_diff_3y": 0.04102658072863696,
+      "n_usable": {
+        "n_total": 107,
+        "n_usable_1y": 93,
+        "n_usable_3y": 62,
+        "n_usable_5y": 55,
+        "bs_1y": 0.049020354949789555,
+        "bs_3y": 0.11744580083929347,
+        "bs_5y": 0.13754777832078746
+      }
+    }
+  },
+  "stage2": {
+    "model_name": "Stage 2 Etiology Primary Model (21 features)",
+    "objective": "binary:logistic",
+    "features_count": 21,
+    "features": [
+      "CDRSUM",
+      "COG_ZSCORE",
+      "ANIMALS",
+      "TRAILB",
+      "NACCNE4S",
+      "NACCAGE",
+      "STROKE",
+      "RACE_White",
+      "NACCBMI",
+      "NACCMCIM",
+      "EDUC",
+      "NACCHISP",
+      "RACE_Black",
+      "TRAILA",
+      "CVD",
+      "PARK",
+      "DEP",
+      "HYPERTEN",
+      "DIABETES",
+      "CVHATT",
+      "CVAFIB"
+    ],
+    "locked_raw_youden_threshold": 0.4987,
+    "mapped_calibrated_threshold": 0.806,
+    "parsimonious_model": {
+      "features_count": 7,
+      "features": [
+        "NACCMCIM",
+        "NACCNE4S",
+        "PARK",
+        "STROKE",
+        "CVD",
+        "NACCAGE",
+        "ANIMALS"
+      ],
+      "locked_raw_youden_threshold": 0.5327,
+      "mapped_calibrated_threshold": 0.8384
+    }
+  },
+  "thresholds": {
+    "stage1_screening_threshold": 0.5,
+    "stage2_raw_youden_threshold": 0.4987,
+    "stage2_calibrated_threshold": 0.806,
+    "stage2_parsimonious_raw_threshold": 0.5327,
+    "stage2_parsimonious_calibrated_threshold": 0.8384
+  }
+}
