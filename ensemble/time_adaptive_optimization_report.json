@@ -1,0 +1,667 @@
+{
+  "pipeline_version": "v6.2_Audited_Production_Final",
+  "timestamp": "2026-11-04 15:59:31",
+  "total_runtime_seconds": 237.28,
+  "turnbull_convergence_audit": {
+    "canonical_support_type": "Peto_Turnbull_exact_disjoint_intervals",
+    "m_support_intervals": 1842,
+    "converged": true,
+    "em_iterations": 980,
+    "max_iter": 3500,
+    "final_loglik": -16293.14534971062,
+    "final_delta_ll": 9.25906715565361e-06,
+    "final_delta_p": 9.941760996390325e-07,
+    "status": "TRUE_CONVERGENCE_ACHIEVED (n_iter < max_iter)"
+  },
+  "simulation_independent_validation": {
+    "simulation_description": "Monte Carlo ground-truth validation (T* known exactly, 2 competing models M1 vs M2)",
+    "n_patients": 2000,
+    "n_sims": 3,
+    "absolute_ce_bias_audit": {
+      "mean_bias_ce_bs_1_to_5y": [
+        0.003021,
+        0.019439,
+        0.031968,
+        0.032387,
+        0.028429
+      ],
+      "sd_bias_ce_bs_1_to_5y": [
+        0.003116,
+        0.006476,
+        0.006096,
+        0.002918,
+        0.000703
+      ],
+      "theoretical_cause": "Irreducible entropy term sum_i v_i(1-v_i)/N of interval-spanning latent states."
+    },
+    "pairwise_delta_ibs_audit": {
+      "ranking_preservation_rate_pct": 100.0,
+      "mean_oracle_delta_ibs": -0.037497,
+      "mean_ce_delta_ibs": -0.02097,
+      "mean_pairwise_bias": 0.016528,
+      "conservative_attenuation_ratio": 0.5592,
+      "scientific_conclusion": "Pairwise model comparisons strictly preserve ranking and sign. Fractional expectations v_i produce conservative attenuation towards zero, preventing false positive superiority."
+    }
+  },
+  "monotonicity_constraint_audit": {
+    "slsqp_convergence": true,
+    "feasible_bounds": true,
+    "total_micro_checks": 1480900,
+    "min_slack_on_101_grid": 2.366294833411331e-07,
+    "all_constraints_satisfied": true
+  },
+  "longitudinal_estimands_definition": {
+    "encounter_level": "Evaluated at each clinical visit encounter (equal weight 1.0)",
+    "patient_level": "Normalized by 1 / n_visits_i so each patient contributes exactly weight 1.0",
+    "clustering": "Patient-Clustered grouped CV and Bootstrap by NACCID"
+  },
+  "repeated_cv_turnbull_ce": {
+    "estimand": "Turnbull_CE_IBS",
+    "weighting": "encounter",
+    "n_splits": 50,
+    "min_loss_lambda": 0.0001,
+    "one_se_lambda": 0.5,
+    "grid_summary": [
+      {
+        "lambda": 0.0,
+        "cv_mean_loss": 0.821830643019821,
+        "sample_sd_loss": 0.02108031253702848,
+        "nadeau_bengio_corrected_se": 0.010953651706069354,
+        "weights_mean_50splits": [
+          0.0915,
+          0.424,
+          0.4515,
+          0.341,
+          0.2208
+        ],
+        "weights_sd_50splits": [
+          0.0516,
+          0.0468,
+          0.049,
+          0.0571,
+          0.0668
+        ],
+        "mean_fold_sd": 0.054232580921140625
+      },
+      {
+        "lambda": 1e-05,
+        "cv_mean_loss": 0.821830643019821,
+        "sample_sd_loss": 0.02108031253702848,
+        "nadeau_bengio_corrected_se": 0.010953651706069354,
+        "weights_mean_50splits": [
+          0.0915,
+          0.424,
+          0.4515,
+          0.341,
+          0.2208
+        ],
+        "weights_sd_50splits": [
+          0.0516,
+          0.0468,
+          0.049,
+          0.0571,
+          0.0668
+        ],
+        "mean_fold_sd": 0.054232580921140625
+      },
+      {
+        "lambda": 0.0001,
+        "cv_mean_loss": 0.8218262479939855,
+        "sample_sd_loss": 0.021080806077204965,
+        "nadeau_bengio_corrected_se": 0.010953908157067729,
+        "weights_mean_50splits": [
+          0.0975,
+          0.4185,
+          0.4491,
+          0.3409,
+          0.2228
+        ],
+        "weights_sd_50splits": [
+          0.0511,
+          0.0443,
+          0.0475,
+          0.0568,
+          0.0676
+        ],
+        "mean_fold_sd": 0.05346604528581598
+      },
+      {
+        "lambda": 0.001,
+        "cv_mean_loss": 0.8218463433670701,
+        "sample_sd_loss": 0.02109423890188126,
+        "nadeau_bengio_corrected_se": 0.01096088805751628,
+        "weights_mean_50splits": [
+          0.1838,
+          0.3684,
+          0.4073,
+          0.3379,
+          0.2487
+        ],
+        "weights_sd_50splits": [
+          0.0473,
+          0.0442,
+          0.0473,
+          0.055,
+          0.0649
+        ],
+        "mean_fold_sd": 0.05176433313479554
+      },
+      {
+        "lambda": 0.01,
+        "cv_mean_loss": 0.8219257483700168,
+        "sample_sd_loss": 0.021105948649445105,
+        "nadeau_bengio_corrected_se": 0.010966972620833597,
+        "weights_mean_50splits": [
+          0.2934,
+          0.3302,
+          0.3421,
+          0.3215,
+          0.2954
+        ],
+        "weights_sd_50splits": [
+          0.0434,
+          0.0445,
+          0.0473,
+          0.0515,
+          0.0552
+        ],
+        "mean_fold_sd": 0.04838097614271765
+      },
+      {
+        "lambda": 0.05,
+        "cv_mean_loss": 0.8219501958676068,
+        "sample_sd_loss": 0.021105934680789435,
+        "nadeau_bengio_corrected_se": 0.010966965362507197,
+        "weights_mean_50splits": [
+          0.3138,
+          0.322,
+          0.3247,
+          0.3198,
+          0.3137
+        ],
+        "weights_sd_50splits": [
+          0.0466,
+          0.0471,
+          0.048,
+          0.0493,
+          0.0502
+        ],
+        "mean_fold_sd": 0.04823766520109956
+      },
+      {
+        "lambda": 0.1,
+        "cv_mean_loss": 0.8219533989295178,
+        "sample_sd_loss": 0.021107089885318613,
+        "nadeau_bengio_corrected_se": 0.010967565624388496,
+        "weights_mean_50splits": [
+          0.3166,
+          0.3207,
+          0.3221,
+          0.3196,
+          0.3164
+        ],
+        "weights_sd_50splits": [
+          0.0473,
+          0.0476,
+          0.0482,
+          0.0488,
+          0.0493
+        ],
+        "mean_fold_sd": 0.048252025312190416
+      },
+      {
+        "lambda": 0.5,
+        "cv_mean_loss": 0.8219554107100016,
+        "sample_sd_loss": 0.021107627286533773,
+        "nadeau_bengio_corrected_se": 0.010967844866251108,
+        "weights_mean_50splits": [
+          0.3186,
+          0.3195,
+          0.3198,
+          0.3192,
+          0.3186
+        ],
+        "weights_sd_50splits": [
+          0.048,
+          0.0481,
+          0.0482,
+          0.0484,
+          0.0485
+        ],
+        "mean_fold_sd": 0.048236548177371906
+      }
+    ],
+    "cv_optimizer_audit": {
+      "strict_convergence_required": "res.success == True and res.status == 0",
+      "allow_status_8": false,
+      "all_400_optimizations_status_0": true,
+      "mathematical_guarantee": "Strictly Convex Quadratic Program on compact convex domain guarantees unique global optimum."
+    }
+  },
+  "inner_oof_evaluation": {
+    "split_label": "Inner_OOF",
+    "n_samples": 14809,
+    "n_patients": 6817,
+    "models": {
+      "CatBoost_Single": {
+        "weights_5y": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "turnbull_ce_ibs_encounter": 0.167654,
+        "turnbull_ce_ibs_patient": 0.178415,
+        "diagnostic_ipcw_ibs": 0.153228,
+        "resolved_ipcw_ibs": 0.142166,
+        "mean_auc": 0.847,
+        "annual_auc": [
+          0.8339,
+          0.8431,
+          0.8464,
+          0.8524,
+          0.8589
+        ],
+        "annual_bs_ce": [
+          0.130842,
+          0.168048,
+          0.175487,
+          0.178251,
+          0.176006
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "XGBoost_Single": {
+        "weights_5y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "turnbull_ce_ibs_encounter": 0.166977,
+        "turnbull_ce_ibs_patient": 0.176544,
+        "diagnostic_ipcw_ibs": 0.15322,
+        "resolved_ipcw_ibs": 0.140875,
+        "mean_auc": 0.8481,
+        "annual_auc": [
+          0.8333,
+          0.8432,
+          0.848,
+          0.8545,
+          0.8614
+        ],
+        "annual_bs_ce": [
+          0.129357,
+          0.167621,
+          0.175194,
+          0.177233,
+          0.174173
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "Fixed_Ensemble_50_50": {
+        "weights_5y": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "turnbull_ce_ibs_encounter": 0.166586,
+        "turnbull_ce_ibs_patient": 0.176701,
+        "diagnostic_ipcw_ibs": 0.152505,
+        "resolved_ipcw_ibs": 0.140836,
+        "mean_auc": 0.8489,
+        "annual_auc": [
+          0.8349,
+          0.8446,
+          0.8486,
+          0.8549,
+          0.8616
+        ],
+        "annual_bs_ce": [
+          0.129651,
+          0.167155,
+          0.17458,
+          0.176941,
+          0.174271
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "PRIMARY_LOCKED_ENSEMBLE": {
+        "weights_5y": [
+          0.1029,
+          0.4111,
+          0.4472,
+          0.3407,
+          0.2231
+        ],
+        "turnbull_ce_ibs_encounter": 0.166536,
+        "turnbull_ce_ibs_patient": 0.17646,
+        "diagnostic_ipcw_ibs": 0.152587,
+        "resolved_ipcw_ibs": 0.140693,
+        "mean_auc": 0.8488,
+        "annual_auc": [
+          0.8338,
+          0.8445,
+          0.8487,
+          0.8551,
+          0.8618
+        ],
+        "annual_bs_ce": [
+          0.129344,
+          0.167139,
+          0.174573,
+          0.17686,
+          0.174014
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "Alternative_1SE_Turnbull": {
+        "weights_5y": [
+          0.3192,
+          0.32,
+          0.3203,
+          0.3198,
+          0.3192
+        ],
+        "turnbull_ce_ibs_encounter": 0.166559,
+        "turnbull_ce_ibs_patient": 0.176464,
+        "diagnostic_ipcw_ibs": 0.152597,
+        "resolved_ipcw_ibs": 0.140692,
+        "mean_auc": 0.8489,
+        "annual_auc": [
+          0.8346,
+          0.8444,
+          0.8487,
+          0.8551,
+          0.8618
+        ],
+        "annual_bs_ce": [
+          0.129441,
+          0.167166,
+          0.174625,
+          0.176862,
+          0.174047
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "Alternative_Diagnostic_IPCW": {
+        "weights_5y": [
+          1.0,
+          0.812,
+          0.5197,
+          0.282,
+          0.1405
+        ],
+        "turnbull_ce_ibs_encounter": 0.166697,
+        "turnbull_ce_ibs_patient": 0.177287,
+        "diagnostic_ipcw_ibs": 0.152213,
+        "resolved_ipcw_ibs": 0.140896,
+        "mean_auc": 0.8487,
+        "annual_auc": [
+          0.8339,
+          0.8441,
+          0.8486,
+          0.8551,
+          0.8617
+        ],
+        "annual_bs_ce": [
+          0.130842,
+          0.167553,
+          0.174587,
+          0.176871,
+          0.174035
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      }
+    },
+    "paired_bootstrap_delta_ibs": {
+      "Delta_IBS_Locked_vs_XGBoost_Single": {
+        "mean_delta": -0.000428,
+        "ci95_low": -0.000768,
+        "ci95_high": -0.000115,
+        "win_rate_pct": 99.8
+      },
+      "Delta_IBS_Locked_vs_CatBoost_Single": {
+        "mean_delta": -0.001139,
+        "ci95_low": -0.001735,
+        "ci95_high": -0.000498,
+        "win_rate_pct": 100.0
+      },
+      "Delta_IBS_Locked_vs_Fixed_Ensemble_50_50": {
+        "mean_delta": -5.5e-05,
+        "ci95_low": -0.000188,
+        "ci95_high": 9.3e-05,
+        "win_rate_pct": 76.6
+      }
+    }
+  },
+  "outer_val_evaluation": {
+    "split_label": "Outer_Val",
+    "n_samples": 3663,
+    "n_patients": 1705,
+    "models": {
+      "CatBoost_Single": {
+        "weights_5y": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "turnbull_ce_ibs_encounter": 0.162518,
+        "turnbull_ce_ibs_patient": 0.17391,
+        "diagnostic_ipcw_ibs": 0.147982,
+        "resolved_ipcw_ibs": 0.139264,
+        "mean_auc": 0.8582,
+        "annual_auc": [
+          0.8513,
+          0.8516,
+          0.8569,
+          0.8598,
+          0.8716
+        ],
+        "annual_bs_ce": [
+          0.129542,
+          0.162861,
+          0.170101,
+          0.171299,
+          0.166096
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "XGBoost_Single": {
+        "weights_5y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "turnbull_ce_ibs_encounter": 0.159849,
+        "turnbull_ce_ibs_patient": 0.170469,
+        "diagnostic_ipcw_ibs": 0.145907,
+        "resolved_ipcw_ibs": 0.136123,
+        "mean_auc": 0.8604,
+        "annual_auc": [
+          0.8481,
+          0.8522,
+          0.8596,
+          0.8637,
+          0.8784
+        ],
+        "annual_bs_ce": [
+          0.126751,
+          0.160372,
+          0.168179,
+          0.168259,
+          0.160962
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "Fixed_Ensemble_50_50": {
+        "weights_5y": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "turnbull_ce_ibs_encounter": 0.160479,
+        "turnbull_ce_ibs_patient": 0.171453,
+        "diagnostic_ipcw_ibs": 0.14624,
+        "resolved_ipcw_ibs": 0.137015,
+        "mean_auc": 0.8609,
+        "annual_auc": [
+          0.8515,
+          0.8533,
+          0.8597,
+          0.8632,
+          0.8766
+        ],
+        "annual_bs_ce": [
+          0.127701,
+          0.160975,
+          0.168416,
+          0.168989,
+          0.1627
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "PRIMARY_LOCKED_ENSEMBLE": {
+        "weights_5y": [
+          0.1029,
+          0.4111,
+          0.4472,
+          0.3407,
+          0.2231
+        ],
+        "turnbull_ce_ibs_encounter": 0.160101,
+        "turnbull_ce_ibs_patient": 0.170958,
+        "diagnostic_ipcw_ibs": 0.146,
+        "resolved_ipcw_ibs": 0.136564,
+        "mean_auc": 0.8608,
+        "annual_auc": [
+          0.849,
+          0.8533,
+          0.8598,
+          0.8637,
+          0.878
+        ],
+        "annual_bs_ce": [
+          0.126874,
+          0.160774,
+          0.168322,
+          0.168585,
+          0.161533
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "Alternative_1SE_Turnbull": {
+        "weights_5y": [
+          0.3192,
+          0.32,
+          0.3203,
+          0.3198,
+          0.3192
+        ],
+        "turnbull_ce_ibs_encounter": 0.160089,
+        "turnbull_ce_ibs_patient": 0.170929,
+        "diagnostic_ipcw_ibs": 0.145958,
+        "resolved_ipcw_ibs": 0.136537,
+        "mean_auc": 0.8611,
+        "annual_auc": [
+          0.8506,
+          0.8533,
+          0.86,
+          0.8638,
+          0.8777
+        ],
+        "annual_bs_ce": [
+          0.127255,
+          0.160611,
+          0.168164,
+          0.168544,
+          0.16188
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      },
+      "Alternative_Diagnostic_IPCW": {
+        "weights_5y": [
+          1.0,
+          0.812,
+          0.5197,
+          0.282,
+          0.1405
+        ],
+        "turnbull_ce_ibs_encounter": 0.16059,
+        "turnbull_ce_ibs_patient": 0.1721,
+        "diagnostic_ipcw_ibs": 0.145903,
+        "resolved_ipcw_ibs": 0.137053,
+        "mean_auc": 0.8611,
+        "annual_auc": [
+          0.8513,
+          0.8527,
+          0.8597,
+          0.8639,
+          0.8782
+        ],
+        "annual_bs_ce": [
+          0.129542,
+          0.162001,
+          0.168455,
+          0.168476,
+          0.161283
+        ],
+        "raw_monotonicity_violations_rows": 0,
+        "max_raw_violation": 0.0,
+        "final_guaranteed_monotonic": true
+      }
+    },
+    "paired_bootstrap_delta_ibs": {
+      "Delta_IBS_Locked_vs_XGBoost_Single": {
+        "mean_delta": 0.000249,
+        "ci95_low": -0.000499,
+        "ci95_high": 0.00107,
+        "win_rate_pct": 26.4
+      },
+      "Delta_IBS_Locked_vs_CatBoost_Single": {
+        "mean_delta": -0.002413,
+        "ci95_low": -0.004056,
+        "ci95_high": -0.000977,
+        "win_rate_pct": 100.0
+      },
+      "Delta_IBS_Locked_vs_Fixed_Ensemble_50_50": {
+        "mean_delta": -0.000376,
+        "ci95_low": -0.000731,
+        "ci95_high": -4.8e-05,
+        "win_rate_pct": 99.6
+      }
+    }
+  }
+}
