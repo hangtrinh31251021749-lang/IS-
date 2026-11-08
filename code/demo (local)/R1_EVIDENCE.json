@@ -1,0 +1,744 @@
+{
+  "stage": "18-R1",
+  "verdict": "UNIFIED DATABASE + MRI VIEWER + LOGIN \u2014 PASS",
+  "created_utc": "2026-11-04T12:32:32.491048+00:00",
+  "workspace": "D:\\MCI_IS_ISOLATED\\stage18_r1_20261104",
+  "url": "http://127.0.0.1:8095/",
+  "backend": "http://127.0.0.1:8094",
+  "one_canonical_database": "D:\\MCI_IS_ISOLATED\\stage18_r1_20261104\\private\\persistent\\synthetic_online.db",
+  "database_scope": "One R1 instance, one file, one FastAPI SessionLocal/engine for allfourroles. Older protected instances intentionally remain separate frozen baselines; use8095forR1.",
+  "all_patient_consistency": {
+    "patient_count": 68,
+    "audit_scope": "ALL rows in all19 tables, notsamplepatients",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_keys": [],
+    "semantic_errors": {
+      "duplicate_patient_ids": [],
+      "duplicate_user_emails": [],
+      "duplicate_assessment_identity": [],
+      "duplicate_saved_version": [],
+      "version_assessment_mismatch": [],
+      "saved_without_version": [],
+      "cross_patient_assessment_root": [],
+      "parent_chain_mismatch": [],
+      "confirmation_patient_mismatch": [],
+      "followup_patient_mismatch": [],
+      "duplicate_active_grant": [],
+      "invalid_grant_role": [],
+      "duplicate_work_request": [],
+      "duplicate_preview_plane": [],
+      "invalid_review_role": [],
+      "review_before_exam": [],
+      "save_before_assessment_creation": [],
+      "duplicate_frame_index": [],
+      "snapshot_field_mismatch": []
+    },
+    "relationship_matrix": {
+      "assessment_versions": {
+        "rows": 137,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "saved_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          },
+          {
+            "from": "assessment_id",
+            "table": "assessments",
+            "to": "id"
+          }
+        ]
+      },
+      "assessments": {
+        "rows": 145,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "created_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          },
+          {
+            "from": "parent_id",
+            "table": "assessments",
+            "to": "id"
+          }
+        ]
+      },
+      "audit_events": {
+        "rows": 163,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "actor_user_id",
+            "table": "users",
+            "to": "id"
+          }
+        ]
+      },
+      "clinical_confirmations": {
+        "rows": 16,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "confirmed_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "evidence_version_id",
+            "table": "assessment_versions",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          }
+        ]
+      },
+      "followup_appointments": {
+        "rows": 39,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "booked_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "recommendation_id",
+            "table": "followup_recommendations",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          }
+        ]
+      },
+      "followup_recommendations": {
+        "rows": 13,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "booked_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "recommender_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          }
+        ]
+      },
+      "freesurfer_dry_run_jobs": {
+        "rows": 0,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "created_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "upload_id",
+            "table": "mri_uploaded_files",
+            "to": "id"
+          },
+          {
+            "from": "mri_exam_id",
+            "table": "mri_exams",
+            "to": "id"
+          },
+          {
+            "from": "work_request_id",
+            "table": "mri_work_requests",
+            "to": "id"
+          }
+        ]
+      },
+      "freesurfer_reference_biomarkers": {
+        "rows": 1,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": []
+      },
+      "login_sessions": {
+        "rows": 0,
+        "primary_key": [
+          "token_hash"
+        ],
+        "foreign_keys": [
+          {
+            "from": "user_id",
+            "table": "users",
+            "to": "id"
+          }
+        ]
+      },
+      "mri_exams": {
+        "rows": 40,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "registered_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          }
+        ]
+      },
+      "mri_metadata_reviews": {
+        "rows": 32,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "reviewed_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "mri_exam_id",
+            "table": "mri_exams",
+            "to": "id"
+          }
+        ]
+      },
+      "mri_uploaded_files": {
+        "rows": 0,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "uploaded_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "mri_exam_id",
+            "table": "mri_exams",
+            "to": "id"
+          }
+        ]
+      },
+      "mri_work_requests": {
+        "rows": 27,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "requested_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "mri_exam_id",
+            "table": "mri_exams",
+            "to": "id"
+          }
+        ]
+      },
+      "patient_access_grants": {
+        "rows": 110,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "revoked_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "authorized_by_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "clinician_id",
+            "table": "users",
+            "to": "id"
+          },
+          {
+            "from": "patient_id",
+            "table": "patients",
+            "to": "id"
+          }
+        ]
+      },
+      "patients": {
+        "rows": 68,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": []
+      },
+      "users": {
+        "rows": 16,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": []
+      },
+      "mri_preview_images": {
+        "rows": 18,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "mri_exam_id",
+            "table": "mri_exams",
+            "to": "id"
+          }
+        ]
+      },
+      "deployment_meta": {
+        "rows": 1,
+        "primary_key": [
+          "version"
+        ],
+        "foreign_keys": []
+      },
+      "mri_preview_frames": {
+        "rows": 42,
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": [
+          {
+            "from": "preview_id",
+            "table": "mri_preview_images",
+            "to": "id"
+          }
+        ]
+      }
+    },
+    "scope_counts": {
+      "clinical_staff": 59,
+      "neurologist": 40
+    },
+    "all_joint_patients_compared": 38,
+    "all_joint_related_records_compared": {
+      "assessments": 98,
+      "versions": 93,
+      "appointments": 36,
+      "recommendations": 13,
+      "confirmations": 14,
+      "mri_exams": 37,
+      "work_requests": 26,
+      "metadata_reviews": 32
+    },
+    "new_record_constraints": "ExistingPK/FKs/uniqueconstraints plusnewcross-patient guards onversions,parentchains,confirmations,follow-ups andgrantroles; verifiedwithpositiveAPIcreation/saveandnegativeSQLtests",
+    "dormant_grants": [
+      {
+        "grant_id": 81,
+        "patient_id": "MCI-16051",
+        "clinician_id": 6
+      },
+      {
+        "grant_id": 82,
+        "patient_id": "MCI-16052",
+        "clinician_id": 6
+      },
+      {
+        "grant_id": 83,
+        "patient_id": "MCI-16053",
+        "clinician_id": 6
+      },
+      {
+        "grant_id": 84,
+        "patient_id": "MCI-16054",
+        "clinician_id": 6
+      },
+      {
+        "grant_id": 85,
+        "patient_id": "MCI-16055",
+        "clinician_id": 6
+      },
+      {
+        "grant_id": 86,
+        "patient_id": "MCI-16056",
+        "clinician_id": 6
+      }
+    ],
+    "dormant_explanation": "Six activegrantrowsbelongtodisabledusers. Preserved;disabledaccounts cannotauthenticate. No automaticrevocation oraccesswidening.",
+    "chronology_flags": {
+      "assessment_before_enrolment": 0,
+      "mri_before_enrolment": 0
+    }
+  },
+  "root_causes": {
+    "separate_role_database": "Notobserved; sourceStage18alreadyusedonefile. Differentviewswerepatient-grantscoped. AllR1authorizedintersectionsverifiedbyidentifiers/valuesagainstSQL.",
+    "reported_empty_mri": "MCI-16023/examMRI-0a1fe7bf04a243f6906e hadZEROpreviewrows, despitevalidStaff/Neurogrants. R1explicitlyprovisionsschematicreferencesfor that exact exam; no unrelated-image fallback.",
+    "login": "EarlierStage18credentialconfigurationdifferedfromrequestedaccounts. OnlynewR1copyconfiguredwiththeapprovedfourGmailaccounts usingsecurehashes.",
+    "notifications": "Addedvisibleauthsuccess/generic401invalid/connection+5xxerrors/loading/duplicateguard; clearsstaletoastsonnewattempt."
+  },
+  "preview_frames": {
+    "parent_refs": 18,
+    "frame_rows": 42,
+    "associations": [
+      {
+        "patient_id": "MCI-16023",
+        "exam_id": "MRI-0a1fe7bf04a243f6906e",
+        "plane": "axial",
+        "frames": 5
+      },
+      {
+        "patient_id": "MCI-16023",
+        "exam_id": "MRI-0a1fe7bf04a243f6906e",
+        "plane": "coronal",
+        "frames": 5
+      },
+      {
+        "patient_id": "MCI-16023",
+        "exam_id": "MRI-0a1fe7bf04a243f6906e",
+        "plane": "sagittal",
+        "frames": 5
+      },
+      {
+        "patient_id": "MCI-18001",
+        "exam_id": "MRI-N18-001-1",
+        "plane": "axial",
+        "frames": 5
+      },
+      {
+        "patient_id": "MCI-18001",
+        "exam_id": "MRI-N18-001-1",
+        "plane": "coronal",
+        "frames": 5
+      },
+      {
+        "patient_id": "MCI-18001",
+        "exam_id": "MRI-N18-001-1",
+        "plane": "sagittal",
+        "frames": 5
+      },
+      {
+        "patient_id": "MCI-18002",
+        "exam_id": "MRI-N18-002-1",
+        "plane": "axial",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18003",
+        "exam_id": "MRI-N18-003-1",
+        "plane": "axial",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18003",
+        "exam_id": "MRI-N18-003-1",
+        "plane": "coronal",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18003",
+        "exam_id": "MRI-N18-003-1",
+        "plane": "sagittal",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18004",
+        "exam_id": "MRI-N18-004-1",
+        "plane": "axial",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18004",
+        "exam_id": "MRI-N18-004-1",
+        "plane": "coronal",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18005",
+        "exam_id": "MRI-N18-005-1",
+        "plane": "axial",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18005",
+        "exam_id": "MRI-N18-005-1",
+        "plane": "coronal",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-18005",
+        "exam_id": "MRI-N18-005-1",
+        "plane": "sagittal",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-16001",
+        "exam_id": "MRI-dda2ac22ed7341eeadc8",
+        "plane": "axial",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-16001",
+        "exam_id": "MRI-dda2ac22ed7341eeadc8",
+        "plane": "coronal",
+        "frames": 1
+      },
+      {
+        "patient_id": "MCI-16001",
+        "exam_id": "MRI-dda2ac22ed7341eeadc8",
+        "plane": "sagittal",
+        "frames": 1
+      }
+    ],
+    "five_frame_exams": [
+      "MRI-0a1fe7bf04a243f6906e",
+      "MRI-N18-001-1"
+    ],
+    "shared_patient": "MCI-16023",
+    "shared_exam": "MRI-0a1fe7bf04a243f6906e",
+    "actual_metadata": "2026-08-23 / T2w / MCI-16023",
+    "frame_checks": "5distinctPNGframes perplane; slider1..5 requestsrecordedindex0..4; actualcanvaspixelschange; zoomcrop/Refreshverified. Singleframe1/1disabled. MissingMRI/preview remainsgenuinelyempty.",
+    "staff_navigation": "Patients -> View -> MRI Images",
+    "security": "Currentroleandpatientgrantcheckedforeachframe. Perframeparent/examjoin,hash,plane,indexverified. No publicassetmount.",
+    "asset_meaning": "SYNTHETIC SCHEMATIC PREVIEW, notrealacquiredMRI/patientanatomy/NACCdata/segmentation"
+  },
+  "accounts": [
+    {
+      "email": "administrator@gmail.com",
+      "role": "administrator",
+      "active": true,
+      "hash_format": "PBKDF2-SHA256",
+      "password_verified": true,
+      "plaintext_not_stored": true
+    },
+    {
+      "email": "clinical_staff@gmail.com",
+      "role": "clinical_staff",
+      "active": true,
+      "hash_format": "PBKDF2-SHA256",
+      "password_verified": true,
+      "plaintext_not_stored": true
+    },
+    {
+      "email": "neurologist@gmail.com",
+      "role": "neurologist",
+      "active": true,
+      "hash_format": "PBKDF2-SHA256",
+      "password_verified": true,
+      "plaintext_not_stored": true
+    },
+    {
+      "email": "data_analyst@gmail.com",
+      "role": "data_analyst",
+      "active": true,
+      "hash_format": "PBKDF2-SHA256",
+      "password_verified": true,
+      "plaintext_not_stored": true
+    }
+  ],
+  "approved_password_storage": "Private localcredentialconfiguration only; saltedPBKDF2-SHA256 inSQLite; nopasswordorhashvaluesincludedinthisreport. Sharedpasswordallowedonlyisolatedinitialization, notcloudinit.",
+  "no_password_in_public_code": true,
+  "actual_tests": {
+    "full_once": {
+      "passed": 238,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 506.74,
+      "command": "python -B -m pytest -q -p no:cacheprovider",
+      "cwd": "backend_deploy"
+    },
+    "focused_affected_initial": {
+      "passed": 43,
+      "failed": 16,
+      "warnings": 2,
+      "seconds": 52.37,
+      "cause": "NewcopyomittedinheritedNetlifyhelper;expectedoldschemaversion;guardsranbeforeunorderedseedinserts",
+      "fix": "Copiedrequiredhelper,updatedv3expectation,installguardsaftervalidateddeferred-FKseed. NoresetofexistingR1data."
+    },
+    "focused_setup_fix": {
+      "passed": 27,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 7.8
+    },
+    "focused_new_frames_and_relations": {
+      "passed": 9,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 18.32
+    },
+    "original_ui_browser": {
+      "passed": 50,
+      "failed": 0,
+      "seconds": 7.884,
+      "evidence": "evidence/BROWSER.json"
+    },
+    "all_database_and_all_scope_api_checks": {
+      "passed": 94,
+      "failed": 0,
+      "evidence": "evidence/ALL_PATIENT_CONSISTENCY.json"
+    },
+    "refresh_after_restart": {
+      "passed": 3,
+      "failed": 0
+    },
+    "final_login_ui_only": {
+      "passed": 13,
+      "failed": 0,
+      "scope": "Afterfinalfrontend-onlynotificationclarification; realfourrolelogins plusintentionalnetwork/502faults, nofakebusinesssuccess"
+    },
+    "warnings": [
+      "ExistingAnyIOCallSpec2deprecation",
+      "ExistingStarlette/httpxTestClientdeprecation"
+    ],
+    "full_suite_scope": "229inheritedStage18tests plus9newR1tests. FullsuiteexecutedONCEafterbackendimplementation. FinalUI-onlytoast/5xxhandlingcoveredbytargetedbrowserchecks."
+  },
+  "persistence": {
+    "own_backend_restart": true,
+    "all_table_fingerprints_unchanged": 19,
+    "repeated_initialization": "ALREADY_INITIALIZED;all19fingerprintsunchanged",
+    "page_refresh": "Fullreloadrequiresnewmemory-tokenlogin; exactcommittedpatienteditretained",
+    "cross_role_commits": "Staffupdatedcanonical16023note;Neurorefetchedsamefield;reviewappendedfor sameexam,Staffreadsamehistory,Adminreadaudit;Analystactualpatientcount68"
+  },
+  "visual": {
+    "index_identical": true,
+    "css_bytes": 42030,
+    "css_sha256": "e4c0f22f6df9bb705756cef2e962b3a8b9bdfa1e67530346ab63f771ef6b7bca",
+    "templates": 27,
+    "native_renderers": 40,
+    "manual_review": "STAFF_SHARED_MRI_FINAL.png: originalsidebar,cards,threepanes preserved; explicitpatient/date/sequenceand5framecontrols"
+  },
+  "source_preserved": {
+    "protected_file_checks": {
+      "D:\\MCI_IS_ISOLATED\\stage18_synthetic_20261104\\netlify_deploy\\index.html": true,
+      "D:\\MCI_IS_ISOLATED\\stage18_synthetic_20261104\\netlify_deploy\\api-adapter.js": true,
+      "D:\\MCI_IS_ISOLATED\\stage18_synthetic_20261104\\private\\LOCAL_CREDENTIALS.json": true,
+      "D:\\MCI_IS_ISOLATED\\stage18_synthetic_20261104\\private\\persistent\\synthetic_online.db": true
+    },
+    "existing_services": [
+      {
+        "port": 8070,
+        "pid": 25428,
+        "same_identity": true
+      },
+      {
+        "port": 8091,
+        "pid": 2472,
+        "same_identity": true
+      },
+      {
+        "port": 8081,
+        "pid": 35672,
+        "same_identity": true
+      },
+      {
+        "port": 8092,
+        "pid": 17156,
+        "same_identity": true
+      },
+      {
+        "port": 8090,
+        "pid": 5856,
+        "same_identity": true
+      },
+      {
+        "port": 8060,
+        "pid": 8936,
+        "same_identity": true
+      },
+      {
+        "port": 8050,
+        "pid": 28036,
+        "same_identity": true
+      },
+      {
+        "port": 8030,
+        "pid": 13596,
+        "same_identity": true
+      },
+      {
+        "port": 8093,
+        "pid": 17988,
+        "same_identity": true
+      }
+    ],
+    "old8093_and_credentials": "Unchanged;new8095only",
+    "new_instance_restart_only": "26364->13724on8094viaexactPID/cwd/argv/DBguard,recordedOWNED_LIFECYCLES.json"
+  },
+  "changed_files": [
+    "backend_deploy/app/models.py",
+    "backend_deploy/app/mri_previews.py",
+    "backend_deploy/deploy_config.py",
+    "backend_deploy/datastore.py",
+    "backend_deploy/r1_integrity.py",
+    "backend_deploy/fixtures/online_schema.sql",
+    "backend_deploy/fixtures/synthetic_data.json",
+    "backend_deploy/fixtures/online_manifest.json",
+    "backend_deploy/preview_assets/manifest.json +15newframePNGs",
+    "backend_deploy/tests/test_r1.py",
+    "backend_deploy/tests/test_mri_previews.py (v3expectation)",
+    "backend_deploy/tests/test_deployment.py (19tables)",
+    "netlify_deploy/api-adapter.js",
+    "tools/provision_r1.py",
+    "tools/service_control.py/local_proxy.py (newports)",
+    "tools/configure_netlify.py (inheritedtestdependency)",
+    "validation/r1.py/r1.js/consistency.py/refresh.py/login_final.py"
+  ],
+  "preserved_limits": [
+    "SyntheticNACC-inspireddataonly;notNACCcompliance",
+    "Noformalvisit/medicationmodeladded",
+    "NoacquiredMRIbinaryviewer;schematicframesonly",
+    "NoMLinferenceorFreeSurferexecution",
+    "bertUNKNOWN/NOTVERIFIED;Stage06.4.5BLOCKED",
+    "FormalStage07/clouddeploymentstillnotauthorized",
+    "UnkeyedMRIcreationnon-idempotent;existingkeyedretryunchanged",
+    "Sixdormantgrantsretainedunderexistingpolicy"
+  ],
+  "startup": "Fromworkspace root: python -B tools/service_control.py start; onlywhen8094AND8095free;nostartupseeding",
+  "credential_file": "private/LOCAL_CREDENTIALS.json",
+  "stop": "StopafterStage18-R1;noML/cloudnextstage"
+}
