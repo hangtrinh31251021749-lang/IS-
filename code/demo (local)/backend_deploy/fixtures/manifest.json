@@ -1,0 +1,11 @@
+{
+  "format": "SANITIZED_SYNTHETIC_TEMPLATE_V1",
+  "fixture_sha256": "2f220a2f6f1faecad39e29adebc33c2b4116ddc4b8f7d51f16e6113367ae85b1",
+  "schema_sha256": "a03ae9070bb0f10aefb104db07eac0d50b197294900a6b7da327a2a33254ec2c",
+  "reference_sha256": "d214ad54291e68ab5270c7046feaf8d9aeeed241fc9ba353bdb1c5fdee763b5d",
+  "schema_tables": 16,
+  "non_reference_rows": 0,
+  "reference_rows": 1,
+  "historical_execution": "UNKNOWN / NOT VERIFIED",
+  "clinical_use": false
+}

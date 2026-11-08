@@ -1,0 +1,84 @@
+{
+  "model_type": "Final Dynamic Landmark Model (C1_Clinical_Core)",
+  "protocol_version": "v2.1_AE-IBS_1SE_HPO30_16feats",
+  "feature_selection_mode": "baseline_aligned",
+  "training_cohort": "DEV 100% (Union of 5 Outer Folds)",
+  "n_rows_dev": 18472,
+  "n_patients_dev": 8522,
+  "features": [
+    "CDRSUM",
+    "COG_ZSCORE",
+    "ANIMALS",
+    "TRAILB",
+    "NACCNE4S",
+    "NACCAGE",
+    "STROKE",
+    "RACE_White",
+    "NACCBMI",
+    "NACCMCIM",
+    "EDUC",
+    "NACCHISP",
+    "RACE_Black",
+    "TRAILA",
+    "CVD",
+    "years_since_MCI"
+  ],
+  "n_features": 16,
+  "selected_config": "C1_Clinical_Core",
+  "hpo_champion_id": 28,
+  "hyperparameters": {
+    "objective": "survival:aft",
+    "eval_metric": "aft-nloglik",
+    "tree_method": "hist",
+    "aft_loss_distribution": "normal",
+    "aft_loss_distribution_scale": 0.8,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "min_child_weight": 5,
+    "subsample": 0.9,
+    "colsample_bytree": 0.8,
+    "gamma": 0.0,
+    "reg_alpha": 0.0,
+    "reg_lambda": 20.0,
+    "nthread": 2,
+    "seed": 42
+  },
+  "locked_boosting_rounds": 280,
+  "refit_strategy": "consensus_refit_strategy",
+  "manifest_verified": true,
+  "dev_scaler": {
+    "mu": 27.33586739780658,
+    "sigma": 2.488754302142862,
+    "n_obs": 8024,
+    "ddof": 0,
+    "provenance": "Fitted strictly on 100% DEV baseline observed cognitive scores; unified across DEV and TEST holdouts (zero TEST leakage)"
+  },
+  "consensus_provenance": {
+    "source": "Nested CV across 5 outer folds",
+    "refit_type": "Consensus Refit (Majority HPO champion + Median optimal rounds across 5 folds)",
+    "outer_fold_configs": [
+      "C1_Clinical_Core",
+      "C1_Clinical_Core",
+      "C1_Clinical_Core",
+      "C1_Clinical_Core",
+      "C1_Clinical_Core"
+    ],
+    "outer_fold_optimal_rounds": [
+      248,
+      280,
+      402,
+      266,
+      394
+    ],
+    "outer_fold_hpo_ids": [
+      28,
+      2,
+      19,
+      28,
+      19
+    ],
+    "methodology_note": "Hyperparameters represent the majority HPO champion across 5 outer folds, and locked boosting rounds represent the median optimal rounds. This is a pre-specified consensus refit strategy, not an independent HPO search on 100% DEV."
+  },
+  "xgboost_version": "3.4.1",
+  "timestamp": "2026-10-31 15:03:41"
+}

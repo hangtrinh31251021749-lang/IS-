@@ -1,0 +1,43 @@
+{
+  "purpose": "Existing bundled bert reference only; no patient or MRI association; historical execution UNKNOWN / NOT VERIFIED",
+  "record": {
+    "id": 1,
+    "source_type": "freesurfer_bundled_sample",
+    "source_subject": "bert",
+    "parser_version": "0.1.0",
+    "source_stats_fingerprint": "08c1696888373222066c2f8565a98cab5429b67f3350d3998b1703aa069cb6b8",
+    "source_stats_provenance": {
+      "aseg.stats": {
+        "sha256": "39169ddf736bd47420f6bfea9722a1986c165190c1e498317f627d592672e7e7",
+        "relative_path": "stats/aseg.stats"
+      },
+      "lh.aparc.stats": {
+        "sha256": "387e182695ac826bdb72185f5b7f91eeb71ae647b3aba7924f51b6db52c10ffe",
+        "relative_path": "stats/lh.aparc.stats"
+      },
+      "rh.aparc.stats": {
+        "sha256": "73da25cef705cb5d98120b6219ff6b0e2f70dd73175172dcacf51fa321662b9d",
+        "relative_path": "stats/rh.aparc.stats"
+      }
+    },
+    "biomarkers": {
+      "left_hippocampus_volume_mm3": 4409.9,
+      "right_hippocampus_volume_mm3": 4537.1,
+      "bilateral_hippocampus_volume_mm3": 8947.0,
+      "left_lateral_ventricle_volume_mm3": 7329.1,
+      "right_lateral_ventricle_volume_mm3": 6932.6,
+      "estimated_intracranial_volume_mm3": 1518149.82403,
+      "left_cortex_mean_thickness_mm": 2.59798,
+      "right_cortex_mean_thickness_mm": 2.57168,
+      "left_entorhinal_thickness_mm": 3.041,
+      "right_entorhinal_thickness_mm": 3.237
+    },
+    "warnings": [
+      "Technical parser validation only; no automated quality control of segmentation.",
+      "The FreeSurfer bert sample must not be attributed to any MCI Patient.",
+      "Missing optional FreeSurfer measures are null, never guessed or set to zero."
+    ],
+    "clinical_use": 0,
+    "imported_at": "2026-11-02 14:57:53.503018"
+  }
+}
